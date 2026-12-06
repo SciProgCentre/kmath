@@ -43,7 +43,7 @@ public class RandomForkingSampler<T : Any>(
     public companion object {
         private suspend fun <T> Channel<T>.receiveEvents(
             initial: T,
-            buffer: Int = 50,
+            buffer: Int = Channel.UNLIMITED,
             makeStep: suspend (T) -> List<T>
         ) {
             send(initial)
